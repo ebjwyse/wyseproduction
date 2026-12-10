@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — Eamon Wyse · Wyse Production</title>
+<meta name="description" content="The professional work of Eamon Wyse — three decades of digital production, program management, and development across technology, financial services, and the creative industries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1f;
+    --paper:#f3efe6;
+    --paper-2:#ebe5d8;
+    --line:#cdc5b4;
+    --muted:#6b665c;
+    --blue:#2438c7;
+    --blue-deep:#1a2a9c;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,239,230,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:baseline;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-size:19px;letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+  .brand span{color:var(--muted);font-weight:400}
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover,.nav-links a.here{color:var(--blue)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* hero */
+  header{padding:88px 0 64px;border-bottom:1px solid var(--line)}
+  .crumb{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+  .crumb a:hover{color:var(--blue)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:24px}
+  h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.02em;max-width:16ch}
+  h1 em{font-style:italic}
+  .lede{max-width:54ch;margin-top:28px;font-size:19px;color:var(--muted);line-height:1.55}
+  .hero-meta{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .hero-meta div{border-top:1px solid var(--ink);padding-top:10px;min-width:120px}
+  .hero-meta span{display:block;color:var(--ink);font-size:13px;letter-spacing:.04em;margin-top:2px}
+
+  /* section frame */
+  section{padding:80px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.1em}
+  .sec-title{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.01em}
+  .sec-note{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:680px){.sec-note{display:none}}
+
+  /* intro summary */
+  .intro-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px}
+  @media(max-width:760px){.intro-grid{grid-template-columns:1fr;gap:32px}}
+  .intro-lead{font-family:var(--display);font-size:25px;line-height:1.32;font-weight:400}
+  .intro-body p{margin-bottom:18px;color:#2c2a26}
+
+  /* prose experience */
+  .prose-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px}
+  @media(max-width:760px){.prose-grid{grid-template-columns:1fr;gap:32px}}
+  .prose-lead{font-family:var(--display);font-size:25px;line-height:1.32;font-weight:400}
+  .prose-body p{margin-bottom:18px;color:#2c2a26}
+
+  /* logo wall */
+  .logos-note{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .logo-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:0}
+  @media(max-width:760px){.logo-wall{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:440px){.logo-wall{grid-template-columns:repeat(2,1fr)}}
+  .logo-cell{aspect-ratio:5/3;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px;transition:background .2s}
+  .logo-cell:hover{background:var(--paper-2)}
+  .logo-cell img{max-width:100%;max-height:46px;width:auto;height:auto;opacity:.78;transition:opacity .2s}
+  .logo-cell:hover img{opacity:1}
+
+  /* two-column blocks (dev / capabilities / certs) */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  @media(max-width:680px){.cols{grid-template-columns:1fr;gap:36px}}
+  .block h3{font-family:var(--display);font-size:21px;font-weight:500;margin-bottom:8px}
+  .block .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+  .block p{color:#2c2a26;margin-bottom:14px;font-size:15.5px}
+  .stack span{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:5px 10px;margin:0 6px 8px 0}
+  .stack span.more{color:var(--blue);border-color:var(--blue);border-style:dashed}
+  .certs{list-style:none}
+  .certs li{padding:7px 0;font-size:15px;color:#2c2a26;display:flex;gap:12px;align-items:baseline;line-height:1.4}
+  .certs li .m{font-family:var(--mono);font-size:11px;color:var(--blue)}
+  /* stacked capabilities + certifications */
+  .cap-row{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  @media(max-width:680px){.cap-row{grid-template-columns:1fr;gap:26px}}
+  .subhead{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin:0 0 18px}
+  .certs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+  @media(max-width:680px){.certs-grid{grid-template-columns:1fr;gap:36px}}
+  .certs-col .subhead,.awards-col .subhead{margin-bottom:18px}
+  .awards{list-style:none;columns:2;column-gap:32px}
+  @media(max-width:980px){.awards{columns:1}}
+  .awards li{break-inside:avoid;padding:6px 0;font-size:14.5px;color:#2c2a26;display:flex;gap:10px;align-items:baseline;line-height:1.35}
+  .awards li .ct{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue);min-width:26px;text-align:right;flex:none}
+
+  /* cta */
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);padding:14px 22px;transition:background .2s,color .2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.blue{border-color:var(--blue);color:var(--blue)}
+  .btn.blue:hover{background:var(--blue);color:var(--paper)}
+
+  /* footer */
+  footer{padding:48px 0 64px}
+  .foot-inner{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .foot-inner b{color:var(--ink);font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">WYSE <span>PRODUCTION</span></a>
+    <div class="nav-links">
+      <a href="index.html#work" class="here">Work</a>
+      <a href="index.html#ventures">Ventures</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Wyse Production</a> &nbsp;/&nbsp; Work</div>
+    <div class="eyebrow">Professional experience</div>
+    <h1>Three decades of <em>production, management</em> &amp; code.</h1>
+    <p class="lede">From computer operator and developer to executive producer — leading AI/ML initiatives, global digital campaigns, and cross-functional engineering teams across technology, financial services, and the creative industries.</p>
+    <div class="hero-meta">
+      <div>Discipline<span>Production &amp; program management</span></div>
+      <div>Building since<span>1988</span></div>
+      <div>Based<span>Ridgecrest, CA</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Summary</span>
+      <span class="sec-note">The short version</span>
+    </div>
+    <div class="intro-grid">
+      <p class="intro-lead">I lead the work, and I can build the work — a producer with a developer's hands and a manager's discipline.</p>
+      <div class="intro-body">
+        <p>I'm an award-winning digital and technical program manager with deep experience leading AI/ML product initiatives, global digital campaigns, and cross-functional engineering teams. I started out as a computer operator and developer, and over more than three decades I've stayed close to the code even as the roles grew into direction and delivery.</p>
+        <p>I'm a certified Google AI Professional with a developer background spanning C++, Swift, Python, and modern LLM tooling. My value is in bridging design, engineering, and strategy — translating cleanly between them and shipping impactful products at scale, on time, and without losing the thread of what the work is actually for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Experience</span>
+      <span class="sec-note">The depth of it</span>
+    </div>
+    <div class="prose-grid">
+      <p class="prose-lead">Thirty-plus years across technology, financial services, and the creative industries — most of it spent turning ambitious, ambiguous briefs into shipped product.</p>
+      <div class="prose-body">
+        <p>The shape of the work has changed over the years; the job underneath it hasn't. I take on complex, high-stakes digital programs — AI and LLM product initiatives, global brand and campaign work, secure and confidential product launches — and I see them through from first scope to release. That means owning the timeline, the resourcing, and the risk, and keeping product, engineering, design, and leadership aligned when the pressure is on.</p>
+        <p>Most recently that's meant leading AI/ML initiatives: AI-assisted content authoring tools, context-aware multi-turn conversational assistants, and the internal platforms they live inside. Before that, years of mobile-first design programs across consumer banking and lending, directing the integration of conversational AI and partner payment systems while coordinating design, engineering, data, and compliance in step.</p>
+        <p>Further back, I directed values-led and product work for one of the world's most recognisable technology brands — privacy, accessibility, and diversity initiatives alongside hardware and software launches — and ran large, multi-market campaigns at agency scale, leading cross-functional teams of twenty or more through design, development, deployment, and QA. High-profile interactive campaigns, in-store touchscreen experiences, experiential work, and films with well-known talent all sit somewhere in that history.</p>
+        <p>What I've carried through every role is range: comfortable in the boardroom and the codebase, fluent enough in both the strategic and the technical to translate cleanly between them — and to step in and build when that's what the work needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Worked for &amp; with</span>
+      <span class="sec-note">A selection</span>
+    </div>
+    <p class="logos-note">Brands and organisations across three decades of work</p>
+    <div class="logo-wall">
+      <div class="logo-cell"><img src="logos/apple.png" alt="Apple"></div>
+      <div class="logo-cell"><img src="logos/google.png" alt="Google"></div>
+      <div class="logo-cell"><img src="logos/wells-fargo.png" alt="Wells Fargo"></div>
+      <div class="logo-cell"><img src="logos/deutsche-bank.png" alt="Deutsche Bank"></div>
+      <div class="logo-cell"><img src="logos/nbc.png" alt="NBC"></div>
+      <div class="logo-cell"><img src="logos/verizon.png" alt="Verizon"></div>
+      <div class="logo-cell"><img src="logos/nokia.png" alt="Nokia"></div>
+      <div class="logo-cell"><img src="logos/nike.png" alt="Nike"></div>
+      <div class="logo-cell"><img src="logos/mclaren.png" alt="McLaren"></div>
+      <div class="logo-cell"><img src="logos/renault.png" alt="Renault"></div>
+      <div class="logo-cell"><img src="logos/skoda.png" alt="Skoda"></div>
+      <div class="logo-cell"><img src="logos/ea-sports.png" alt="EA Sports"></div>
+      <div class="logo-cell"><img src="logos/hugo-boss.png" alt="Hugo Boss"></div>
+      <div class="logo-cell"><img src="logos/onitsuka-tiger.png" alt="Onitsuka Tiger"></div>
+      <div class="logo-cell"><img src="logos/nivea.png" alt="Nivea"></div>
+      <div class="logo-cell"><img src="logos/rimmel.png" alt="Rimmel London"></div>
+      <div class="logo-cell"><img src="logos/hsbc.png" alt="HSBC"></div>
+      <div class="logo-cell"><img src="logos/vodafone.png" alt="Vodafone"></div>
+      <div class="logo-cell"><img src="logos/pg.png" alt="Procter & Gamble"></div>
+      <div class="logo-cell"><img src="logos/tommy-hilfiger.png" alt="Tommy Hilfiger"></div>
+      <div class="logo-cell"><img src="logos/lacoste.png" alt="Lacoste"></div>
+      <div class="logo-cell"><img src="logos/nikon.png" alt="Nikon"></div>
+      <div class="logo-cell"><img src="logos/cadbury.png" alt="Cadbury"></div>
+      <div class="logo-cell"><img src="logos/tourism-ireland.png" alt="Tourism Ireland"></div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Development</span>
+      <span class="sec-note">Hands on the tools</span>
+    </div>
+    <div class="cols">
+      <div class="block">
+        <p>The thread that runs the whole way back is the development itself. I began as an operator and coder, and I've kept building through the management roles rather than leaving it behind — which is why I can hold an architecture conversation as comfortably as a roadmap one.</p>
+        <p>That range is genuinely broad: systems and application languages, web and mobile stacks, audio DSP, game frameworks, and the full modern AI toolchain. Today it shows up as C++ and JUCE for audio software, Swift and SpriteKit for games, Python for AI tooling and RAG pipelines, and self-hosted LLM infrastructure — the personal ventures are where I keep all of it sharp.</p>
+      </div>
+      <div class="block">
+        <div class="lbl">Languages</div>
+        <div class="stack">
+          <span>C++</span><span>Swift</span><span>Python</span><span>Java</span>
+          <span>JavaScript</span><span>TypeScript</span><span>Objective-C</span><span>PHP</span>
+          <span>C</span><span>SQL</span><span>HTML / CSS</span><span>Bash</span>
+          <span class="more">&amp; more</span>
+        </div>
+        <div class="lbl" style="margin-top:18px">Frameworks &amp; runtimes</div>
+        <div class="stack">
+          <span>JUCE</span><span>SpriteKit</span><span>Node.js</span><span>Angular</span>
+          <span>React</span><span>LAMP / WAMP</span><span>Docker</span>
+          <span class="more">&amp; more</span>
+        </div>
+        <div class="lbl" style="margin-top:18px">AI / ML</div>
+        <div class="stack">
+          <span>Claude</span><span>Gemini</span><span>ChatGPT</span><span>Ollama</span>
+          <span>Open WebUI</span><span>RAG pipelines</span><span>LLM tooling</span>
+          <span class="more">&amp; more</span>
+        </div>
+        <div class="lbl" style="margin-top:18px">Platforms</div>
+        <div class="stack">
+          <span>Linux (Ubuntu · Kali · Debian)</span><span>macOS</span><span>iOS</span><span>Android</span><span>Windows</span>
+          <span class="more">&amp; more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Capabilities, certifications &amp; awards</span>
+    </div>
+    <div class="cap-row">
+      <div class="block">
+        <div class="lbl">Management &amp; delivery</div>
+        <div class="stack">
+          <span>Agile</span><span>Scrum</span><span>Kanban</span><span>Waterfall</span>
+          <span>PRINCE2</span><span>ITIL</span><span>SDLC</span>
+          <span class="more">&amp; more</span>
+        </div>
+      </div>
+      <div class="block">
+        <div class="lbl">Cybersecurity</div>
+        <div class="stack">
+          <span>SIEM / SOC / SOAR</span><span>Splunk</span><span>Wireshark</span><span>Suricata</span>
+          <span class="more">&amp; more</span>
+        </div>
+      </div>
+      <div class="block">
+        <div class="lbl">Design &amp; collaboration</div>
+        <div class="stack">
+          <span>Figma</span><span>Sketch</span><span>Adobe CS</span><span>Jira</span>
+          <span>Confluence</span><span>Azure DevOps</span><span>GitHub</span>
+          <span class="more">&amp; more</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="certs-grid" style="margin-top:48px">
+      <div class="certs-col">
+        <div class="subhead">Certifications</div>
+        <ul class="certs">
+          <li><span class="m">AI</span> Google Generative AI Leader &amp; Professional</li>
+          <li><span class="m">AI</span> Google AI Essentials</li>
+          <li><span class="m">SEC</span> Google Cybersecurity Professional</li>
+          <li><span class="m">SEC</span> Google Cloud Cybersecurity Professional</li>
+          <li><span class="m">SEC</span> Cybersecurity Essentials</li>
+          <li><span class="m">DEV</span> 100 Days of Code — Python Pro Bootcamp</li>
+          <li><span class="m">DEV</span> The Complete Python Developer</li>
+          <li><span class="m">DEV</span> Objective-C Programming for iOS</li>
+          <li><span class="m">DEV</span> Practice Java by Building Projects</li>
+          <li><span class="m">DEV</span> Build a Social Network in 20 Days: PHP + MySQL, JS</li>
+          <li><span class="m">GAME</span> Complete Guide to 2D &amp; 3D Game Development with Unity</li>
+          <li><span class="m">GAME</span> Comprehensive Guide to Unity Game Development, Vol 1</li>
+          <li><span class="m">GAME</span> Comprehensive Guide to Unity Game Development, Vol 2</li>
+          <li><span class="m">GAME</span> Complete C# Unity 2D Game Development</li>
+          <li><span class="m">VR</span> Cinematic VR Crash Course — Produce VR Films</li>
+        </ul>
+      </div>
+      <div class="awards-col">
+        <div class="subhead">Honors &amp; Awards</div>
+        <ul class="awards">
+          <li><span class="ct">8×</span> Cannes Lions</li>
+          <li><span class="ct">7×</span> FWA</li>
+          <li><span class="ct">4×</span> Webby Awards</li>
+          <li><span class="ct">4×</span> CLIO Awards</li>
+          <li><span class="ct">4×</span> OMMA Awards</li>
+          <li><span class="ct">3×</span> D&amp;AD</li>
+          <li><span class="ct">3×</span> DMA Awards</li>
+          <li><span class="ct">3×</span> One Show</li>
+          <li><span class="ct">3×</span> Revolution Awards</li>
+          <li><span class="ct">3×</span> Shorty Awards</li>
+          <li><span class="ct">3×</span> Lovie Awards</li>
+          <li><span class="ct">2×</span> ADDY Awards</li>
+          <li><span class="ct">2×</span> IAB Awards</li>
+          <li><span class="ct">2×</span> Game Marketing Awards</li>
+          <li><span class="ct">2×</span> LA Movie Awards</li>
+          <li><span class="ct">2×</span> Hollywood Screenplay Awards</li>
+          <li><span class="ct">1×</span> BIMA</li>
+          <li><span class="ct">1×</span> British Horror Film Festival</li>
+          <li><span class="ct">1×</span> British Indie Film Festival</li>
+          <li><span class="ct">1×</span> Calishorts</li>
+          <li><span class="ct">1×</span> Hayden Film Festival</li>
+          <li><span class="ct">1×</span> ITN Distribution Awards</li>
+          <li><span class="ct">1×</span> Las Vegas Film Festival</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Work together</span>
+    </div>
+    <div class="intro-grid">
+      <p class="intro-lead">Producing, building, or both — I'm happy to talk.</p>
+      <div class="intro-body">
+        <p>Whether you need someone to run a complex program, bridge design and engineering, or get hands-on with the build itself, that's the work I do.</p>
+        <div class="cta-row">
+          <a class="btn blue" href="mailto:ebjwyse@gmail.com">Get in touch</a>
+          <a class="btn" href="https://linkedin.com/in/eamon-wyse-40999711">LinkedIn</a>
+          <a class="btn" href="index.html#ventures">See the ventures</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><b>Wyse Production</b></div>
+    <div>Projects, Stories, Software &amp; Sounds — made under one roof</div>
+    <div>© 2026 Eamon Wyse</div>
+  </div>
+</footer>
+
+</body>
+</html>

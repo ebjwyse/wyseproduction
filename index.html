@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyse Production — a home for Eamon Wyse's work</title>
+<meta name="description" content="Wyse Production is the home of Eamon Wyse's work — digital production, audio software, security projects, and the Gunner Rocket imprints for books, music, and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1f;
+    --paper:#f3efe6;
+    --paper-2:#ebe5d8;
+    --line:#cdc5b4;
+    --muted:#6b665c;
+    --blue:#2438c7;
+    --blue-deep:#1a2a9c;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,239,230,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:baseline;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-size:19px;letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+  .brand b{font-weight:500}
+  .brand span{color:var(--muted);font-weight:400}
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--blue)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* ---- hero ---- */
+  header{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:28px}
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(44px,8vw,88px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    max-width:14ch;
+  }
+  h1 em{font-style:italic}
+  .lede{max-width:48ch;margin-top:32px;font-size:19px;color:var(--muted);line-height:1.55}
+  .hero-meta{
+    display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);
+  }
+  .hero-meta div{border-top:1px solid var(--ink);padding-top:10px;min-width:120px}
+  .hero-meta span{display:block;color:var(--ink);font-size:13px;letter-spacing:.04em;margin-top:2px}
+
+  /* ---- section frame ---- */
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.1em}
+  .sec-title{font-family:var(--display);font-weight:500;font-size:30px;letter-spacing:-.01em}
+  .sec-note{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  @media(max-width:680px){.sec-note{display:none}}
+
+  /* ---- work / professional ---- */
+  .work-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+  @media(max-width:760px){.work-grid{grid-template-columns:1fr;gap:32px}}
+  .work-lead{font-family:var(--display);font-size:26px;line-height:1.3;font-weight:400}
+  .work-body p{margin-bottom:18px;color:#2c2a26}
+  .role-line{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+  .role-line b{color:var(--ink);font-weight:500}
+
+  /* ---- ventures catalogue ---- */
+  .roster{border-top:1px solid var(--ink)}
+  .entry{
+    display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:baseline;
+    padding:28px 0;border-bottom:1px solid var(--line);
+    position:relative;transition:padding-left .25s ease;
+  }
+  .entry:hover{padding-left:14px}
+  .entry-num{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.06em;padding-top:6px}
+  .entry-main h3{font-family:var(--display);font-weight:500;font-size:27px;letter-spacing:-.01em;line-height:1.05}
+  .entry-main h3 a{transition:color .2s}
+  .entry:hover .entry-main h3 a{color:var(--blue)}
+  .entry-main p{color:var(--muted);font-size:15.5px;margin-top:8px;max-width:54ch}
+  .entry-tags{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:12px}
+  .entry-tags span{border:1px solid var(--line);border-radius:2px;padding:3px 8px;margin-right:6px;display:inline-block}
+  .entry-status{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    white-space:nowrap;padding-top:8px;
+  }
+  .live{color:var(--blue)}
+  .live::before{content:"●  "}
+  .soon{color:var(--muted)}
+  .soon::before{content:"○  "}
+  .entry-arrow{font-family:var(--mono);color:var(--line);transition:color .2s,transform .2s;display:inline-block}
+  .entry:hover .entry-arrow{color:var(--blue);transform:translateX(4px)}
+  @media(max-width:680px){
+    .entry{grid-template-columns:38px 1fr;gap:14px}
+    .entry-status{grid-column:2;padding-top:4px}
+  }
+
+  /* ---- imprint sub-group label ---- */
+  .group-label{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);padding:26px 0 6px;display:flex;align-items:center;gap:14px;
+  }
+  .group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---- about / contact ---- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:36px}}
+  .about-grid p{margin-bottom:18px;color:#2c2a26;max-width:52ch}
+  .contact-card{border:1px solid var(--ink);padding:30px;align-self:start}
+  .contact-card .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .contact-card .v{font-size:18px;margin:4px 0 22px}
+  .contact-card a.v:hover{color:var(--blue)}
+
+  /* ---- footer ---- */
+  footer{padding:48px 0 64px}
+  .foot-inner{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:20px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .foot-inner b{color:var(--ink);font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand"><b>WYSE</b> <span>PRODUCTION</span></div>
+    <div class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">The work of Eamon Wyse</div>
+    <h1>A home for <em>projects, stories,</em> software &amp; sound.</h1>
+    <p class="lede">Producer by trade — and the one name behind a small family of imprints making audio software, books, music, and games.</p>
+    <div class="hero-meta">
+      <div>Discipline<span>Production &amp; build</span></div>
+      <div>Based<span>Upper Mojave, CA</span></div>
+      <div>Imprints<span>Five and counting</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">The day work</span>
+      <span class="sec-note">Production &amp; delivery</span>
+    </div>
+    <div class="work-grid">
+      <p class="work-lead">Award-winning digital and technical program manager — leading AI/ML initiatives, global campaigns, and cross-functional engineering teams.</p>
+      <div class="work-body">
+        <p>I started out as a computer operator and developer, and over more than three decades I've produced digital work across technology, financial services, and the creative industries — scoping the brief, holding the timeline, and keeping design, engineering, and leadership pointed at the same outcome. I've kept a hand in the development itself throughout many of those roles.</p>
+        <p>My recent work centres on AI and LLM product initiatives: authoring tools, multi-turn conversational assistants, and the platforms they live in. A developer background in C++, Swift, and Python, plus Google AI and cybersecurity certifications, lets me speak fluently to the teams I lead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="ventures">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">The imprints</span>
+      <span class="sec-note">Made under one roof</span>
+    </div>
+
+    <div class="roster">
+
+      <div class="entry">
+        <div class="entry-num">V/01</div>
+        <div class="entry-main">
+          <h3><a href="https://cyber-wyse.com">cyber-wyse</a></h3>
+          <p>Home for all my personal projects made in partnership with AI — security research and writing, build experiments, and live demos like the Nexus cross-validation pilot.</p>
+          <div class="entry-tags"><span>Personal projects</span><span>AI</span><span>Security</span></div>
+        </div>
+        <div class="entry-status"><span class="live">Live</span> &nbsp;<a class="entry-arrow" href="https://cyber-wyse.com">→</a></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-num">V/02</div>
+        <div class="entry-main">
+          <h3><a href="https://wysedsp.com">WyseDSP</a></h3>
+          <p>Audio plugins built in C++ and JUCE — amps, synths, and drum tools with a deep preset library, for producers who want a bit of character in the chain.</p>
+          <div class="entry-tags"><span>Audio plugins</span><span>VST3 / AU</span><span>C++ · JUCE</span></div>
+        </div>
+        <div class="entry-status"><span class="live">Live</span> &nbsp;<a class="entry-arrow" href="https://wysedsp.com">→</a></div>
+      </div>
+
+      <div class="group-label">Gunner Rocket — the imprint</div>
+
+      <div class="entry">
+        <div class="entry-num">V/03</div>
+        <div class="entry-main">
+          <h3><a href="https://gunnerrocketgames.com">Gunner Rocket Games</a></h3>
+          <p>The games label — original neon arcade titles playable right in your browser, plus ZX Spectrum Next releases and games for iOS, PC, and Mac.</p>
+          <div class="entry-tags"><span>HTML5</span><span>Spectrum Next</span><span>iOS · PC · Mac</span></div>
+        </div>
+        <div class="entry-status"><span class="live">Live</span> &nbsp;<a class="entry-arrow" href="https://gunnerrocketgames.com">→</a></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-num">V/04</div>
+        <div class="entry-main">
+          <h3><a href="https://gunnerrocketreading.com">Gunner Rocket Reading</a></h3>
+          <p>The publishing imprint — novels, technical books, and non-fiction. Where the writing gets finished, edited, and put into print.</p>
+          <div class="entry-tags"><span>Novels</span><span>Tech books</span><span>Non-fiction</span></div>
+        </div>
+        <div class="entry-status"><span class="live">Live</span> &nbsp;<a class="entry-arrow" href="https://gunnerrocketreading.com">→</a></div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-num">V/05</div>
+        <div class="entry-main">
+          <h3>Gunner Rocket Records</h3>
+          <p>The record label — released music, made and produced in-house. Where the songs land once they're done.</p>
+          <div class="entry-tags"><span>Released music</span><span>Label</span></div>
+        </div>
+        <div class="entry-status"><span class="soon">Coming soon</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">About</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm Eamon Wyse — a producer, writer, musician, and developer. Wyse Production is the home for my professional work and the imprints where I make things on my own terms: software, audio, security projects, books, music, and games.</p>
+        <p>The connecting thread isn't a single subject — it's one person carrying each project from first idea to finished release, across whatever medium it wants to live in.</p>
+      </div>
+      <div id="contact" class="contact-card">
+        <div class="k">Get in touch</div>
+        <a class="v" href="mailto:ebjwyse@gmail.com">ebjwyse@gmail.com</a>
+        <div class="k">Elsewhere</div>
+        <div class="v"><a href="https://linkedin.com/in/eamon-wyse-40999711">LinkedIn</a><br><a href="https://cyber-wyse.com">cyber-wyse.com</a><br><a href="https://wysedsp.com">wysedsp.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><b>Wyse Production</b></div>
+    <div>Projects, Stories, Software &amp; Sounds — made under one roof</div>
+    <div>© 2026 Eamon Wyse</div>
+  </div>
+</footer>
+
+</body>
+</html>
